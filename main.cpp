@@ -94,8 +94,8 @@ int main( )
     
     
     // Build and compile our shader program
-    Shader lightingShader( "lighting.vs", "lighting.frag" );
-    Shader lampShader( "lamp.vs", "lamp.frag" );
+    Shader lightingShader( "res/shaders/lighting.vs", "res/shaders/lighting.frag" );
+    Shader lampShader( "res/shaders/lamp.vs", "res/shaders/lamp.frag" );
     
     // Set up vertex data (and buffer(s)) and attribute pointers
     GLfloat vertices[] =
