@@ -96,7 +96,7 @@ int main( )
     
     // Build and compile our shader program
     Shader lightingShader( "res/shaders/lighting.vs", "res/shaders/lighting.frag" );
-    Shader lampShader( "res/shaders/lamp.vs", "res/shaders/lamp.frag" );
+    //Shader lampShader( "res/shaders/lamp.vs", "res/shaders/lamp.frag" );
     
     // Set up vertex data (and buffer(s)) and attribute pointers
     GLfloat vertices[] =
@@ -176,6 +176,7 @@ int main( )
     glEnableVertexAttribArray( 2 );
     glBindVertexArray( 0 );
     
+    /*
     // Then, we set the light's VAO (VBO stays the same. After all, the vertices are the same for the light object (also a 3D cube))
     GLuint lightVAO;
     glGenVertexArrays( 1, &lightVAO );
@@ -186,7 +187,7 @@ int main( )
     glVertexAttribPointer( 0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof( GLfloat ), ( GLvoid * )0 ); // Note that we skip over the other data in our buffer object (we don't need the normals/textures, only positions).
     glEnableVertexAttribArray( 0 );
     glBindVertexArray( 0 );
-    
+    */
     
     // Load textures
     GLuint diffuseMap, specularMap, emissionMap;
@@ -245,21 +246,28 @@ int main( )
         glClear( GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT );
         
         
-        // Use cooresponding shader when setting uniforms/drawing objects
-        lightingShader.Use( );
+        lightingShader.Use();
         GLint lightPosLoc = glGetUniformLocation( lightingShader.Program, "light.position" );
+        GLint lightSpotdirLoc = glGetUniformLocation( lightingShader.Program, "light.direction" );
+        GLint lightSpotCutOffLoc = glGetUniformLocation( lightingShader.Program, "light.cutOff" );
+        GLint lightSpotOuterCutOffLoc = glGetUniformLocation( lightingShader.Program, "light.outerCutOff" );
         GLint viewPosLoc = glGetUniformLocation( lightingShader.Program, "viewPos" );
-        glUniform3f( lightPosLoc, lightPos.x, lightPos.y, lightPos.z );
-        glUniform3f( viewPosLoc,  camera.GetPosition( ).x, camera.GetPosition( ).y, camera.GetPosition( ).z );
+        glUniform3f( lightPosLoc, camera.GetPosition( ).x, camera.GetPosition( ).y, camera.GetPosition( ).z);
+        glUniform3f( lightSpotdirLoc, camera.GetFront( ).x, camera.GetFront( ).y, camera.GetFront( ).z);
+        glUniform1f( lightSpotCutOffLoc, glm::cos( glm::radians( 12.5f ) ) );
+        glUniform1f( lightSpotOuterCutOffLoc, glm::cos( glm::radians( 17.5f ) ) );
+        glUniform3f( viewPosLoc, camera.GetPosition( ).x, camera.GetPosition( ).y, camera.GetPosition( ).z);
         // Set lights properties
-        glUniform3f( glGetUniformLocation( lightingShader.Program, "light.ambient" ), 0.2f, 0.2f, 0.2f );
-        glUniform3f( glGetUniformLocation( lightingShader.Program, "light.diffuse" ), 0.5f, 0.5f, 0.5f );
+        glUniform3f( glGetUniformLocation( lightingShader.Program, "light.ambient" ),   0.1f, 0.1f, 0.1f );
+        // We set the diffuse intensity a bit higher; note that the right lighting conditions differ with each lighting method and environment.
+        // Each environment and lighting type requires some tweaking of these variables to get the best out of your environment.
+        glUniform3f( glGetUniformLocation( lightingShader.Program, "light.diffuse" ), 0.8f, 0.8f, 0.8f );
         glUniform3f( glGetUniformLocation( lightingShader.Program, "light.specular" ), 1.0f, 1.0f, 1.0f );
         glUniform1f( glGetUniformLocation( lightingShader.Program, "light.constant" ), 1.0f );
         glUniform1f( glGetUniformLocation( lightingShader.Program, "light.linear" ), 0.09 );
         glUniform1f( glGetUniformLocation( lightingShader.Program, "light.quadratic" ), 0.032 );
         // Set material properties
-        glUniform1f( glGetUniformLocation( lightingShader.Program, "material.shininess"), 32.0f );
+        glUniform1f( glGetUniformLocation( lightingShader.Program, "material.shininess" ), 32.0f );
         
         // Create camera transformations
         glm::mat4 view;
@@ -267,8 +275,8 @@ int main( )
 
         // Get the uniform locations
         GLint modelLoc = glGetUniformLocation( lightingShader.Program, "model" );
-        GLint viewLoc  = glGetUniformLocation( lightingShader.Program, "view" );
-        GLint projLoc  = glGetUniformLocation( lightingShader.Program, "projection" );
+        GLint viewLoc = glGetUniformLocation( lightingShader.Program, "view" );
+        GLint projLoc = glGetUniformLocation( lightingShader.Program, "projection" );
         // Pass the matrices to the shader
         glUniformMatrix4fv( viewLoc, 1, GL_FALSE, glm::value_ptr( view ) );
         glUniformMatrix4fv( projLoc, 1, GL_FALSE, glm::value_ptr( projection ) );
@@ -295,7 +303,7 @@ int main( )
         }
         glBindVertexArray( 0 );
         
-        
+        /*
         // Also draw the lamp object, again binding the appropriate shader
         lampShader.Use( );
         // Get location objects for the matrices on the lamp shader (these could be different on a different shader)
@@ -305,7 +313,7 @@ int main( )
         // Set matrices
         glUniformMatrix4fv( viewLoc, 1, GL_FALSE, glm::value_ptr( view ) );
         glUniformMatrix4fv( projLoc, 1, GL_FALSE, glm::value_ptr( projection ) );
-        model = glm::mat4(1.0f);
+        model = glm::mat4( );
         model = glm::translate( model, lightPos );
         model = glm::scale( model, glm::vec3( 0.2f ) ); // Make it a smaller cube
         glUniformMatrix4fv( modelLoc, 1, GL_FALSE, glm::value_ptr( model ) );
@@ -313,14 +321,14 @@ int main( )
         glBindVertexArray( lightVAO );
         glDrawArrays( GL_TRIANGLES, 0, 36 );
         glBindVertexArray( 0 );
-        
+        */
         
         // Swap the screen buffers
         glfwSwapBuffers(window);
     }
     
     glDeleteVertexArrays( 1, &boxVAO );
-    glDeleteVertexArrays( 1, &lightVAO );
+    //glDeleteVertexArrays( 1, &lightVAO );
     glDeleteBuffers( 1, &VBO );
     
     // Terminate GLFW, clearing any resources allocated by GLFW.
