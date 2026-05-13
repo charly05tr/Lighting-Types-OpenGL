@@ -45,7 +45,7 @@ GLfloat deltaTime = 0.0f;	// Time between current frame and last frame
 GLfloat lastFrame = 0.0f;  	// Time of last frame
 
 // The MAIN function, from here we start the application and run the game loop
-int main( )
+int main()
 {
     // Init GLFW
     glfwInit( );
@@ -165,11 +165,11 @@ int main( )
     glGenBuffers( 1, &VBO );
     
     glBindBuffer( GL_ARRAY_BUFFER, VBO );
-    glBufferData( GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW );
+    glBufferData( GL_ARRAY_BUFFER, sizeof( vertices ), vertices, GL_STATIC_DRAW );
     
     glBindVertexArray( boxVAO );
     glVertexAttribPointer( 0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof( GLfloat ), ( GLvoid * )0 );
-    glEnableVertexAttribArray(0);
+    glEnableVertexAttribArray( 0 );
     glVertexAttribPointer( 1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof( GLfloat ), ( GLvoid * )( 3 * sizeof( GLfloat ) ) );
     glEnableVertexAttribArray( 1 );
     glVertexAttribPointer( 2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof( GLfloat ), ( GLvoid * )( 6 * sizeof( GLfloat ) ) );
@@ -179,14 +179,14 @@ int main( )
     /*
     // Then, we set the light's VAO (VBO stays the same. After all, the vertices are the same for the light object (also a 3D cube))
     GLuint lightVAO;
-    glGenVertexArrays( 1, &lightVAO );
-    glBindVertexArray( lightVAO );
+    glGenVertexArrays(1, &lightVAO);
+    glBindVertexArray(lightVAO);
     // We only need to bind to the VBO (to link it with glVertexAttribPointer), no need to fill it; the VBO's data already contains all we need.
-    glBindBuffer( GL_ARRAY_BUFFER, VBO );
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
     // Set the vertex attributes (only position data for the lamp))
-    glVertexAttribPointer( 0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof( GLfloat ), ( GLvoid * )0 ); // Note that we skip over the other data in our buffer object (we don't need the normals/textures, only positions).
-    glEnableVertexAttribArray( 0 );
-    glBindVertexArray( 0 );
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(GLfloat), (GLvoid*)0); // Note that we skip over the other data in our buffer object (we don't need the normals/textures, only positions).
+    glEnableVertexAttribArray(0);
+    glBindVertexArray(0);
     */
     
     // Load textures
@@ -194,14 +194,13 @@ int main( )
     glGenTextures( 1, &diffuseMap );
     glGenTextures( 1, &specularMap );
     glGenTextures( 1, &emissionMap );
-    
-    int imageWidth, imageHeight;
+    int width, height;
     unsigned char *image;
     
     // Diffuse map
-    image = SOIL_load_image( "res/images/container2.png", &imageWidth, &imageHeight, 0, SOIL_LOAD_RGB );
+    image = SOIL_load_image( "res/images/container2.png", &width, &height, 0, SOIL_LOAD_RGB );
     glBindTexture( GL_TEXTURE_2D, diffuseMap );
-    glTexImage2D( GL_TEXTURE_2D, 0, GL_RGB, imageWidth, imageHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, image );
+    glTexImage2D( GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, image );
     glGenerateMipmap( GL_TEXTURE_2D );
     //SOIL_free_image_data( image );
     glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT );
@@ -210,9 +209,9 @@ int main( )
     glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST_MIPMAP_NEAREST );
     
     // Specular map
-    image = SOIL_load_image( "res/images/container2_specular.png", &imageWidth, &imageHeight, 0, SOIL_LOAD_RGB );
+    image = SOIL_load_image( "res/images/container2_specular.png", &width, &height, 0, SOIL_LOAD_RGB );
     glBindTexture( GL_TEXTURE_2D, specularMap );
-    glTexImage2D( GL_TEXTURE_2D, 0, GL_RGB, imageWidth, imageHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, image );
+    glTexImage2D( GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, image );
     glGenerateMipmap( GL_TEXTURE_2D );
     //SOIL_free_image_data( image );
     glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT );
@@ -224,8 +223,8 @@ int main( )
     
     // Set texture units
     lightingShader.Use( );
-    glUniform1i( glGetUniformLocation( lightingShader.Program, "material.diffuse" ), 0 );
-    glUniform1i( glGetUniformLocation( lightingShader.Program, "material.specular" ), 1 );
+    glUniform1i( glGetUniformLocation(lightingShader.Program, "material.diffuse" ),  0 );
+    glUniform1i( glGetUniformLocation(lightingShader.Program, "material.specular" ), 1 );
     
     glm::mat4 projection = glm::perspective(glm::radians(camera.GetZoom()), (GLfloat)SCREEN_WIDTH / (GLfloat)SCREEN_HEIGHT, 0.1f, 100.0f);
     
@@ -246,26 +245,18 @@ int main( )
         glClear( GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT );
         
         
-        lightingShader.Use();
-        GLint lightPosLoc = glGetUniformLocation( lightingShader.Program, "light.position" );
-        GLint lightSpotdirLoc = glGetUniformLocation( lightingShader.Program, "light.direction" );
-        GLint lightSpotCutOffLoc = glGetUniformLocation( lightingShader.Program, "light.cutOff" );
-        GLint lightSpotOuterCutOffLoc = glGetUniformLocation( lightingShader.Program, "light.outerCutOff" );
-        GLint viewPosLoc = glGetUniformLocation( lightingShader.Program, "viewPos" );
-        glUniform3f( lightPosLoc, camera.GetPosition( ).x, camera.GetPosition( ).y, camera.GetPosition( ).z);
-        glUniform3f( lightSpotdirLoc, camera.GetFront( ).x, camera.GetFront( ).y, camera.GetFront( ).z);
-        glUniform1f( lightSpotCutOffLoc, glm::cos( glm::radians( 12.5f ) ) );
-        glUniform1f( lightSpotOuterCutOffLoc, glm::cos( glm::radians( 17.5f ) ) );
-        glUniform3f( viewPosLoc, camera.GetPosition( ).x, camera.GetPosition( ).y, camera.GetPosition( ).z);
+        // Use cooresponding shader when setting uniforms/drawing objects
+        lightingShader.Use( );
+        //GLint lightPosLoc = glGetUniformLocation(lightingShader.Program, "light.position");
+        GLint lightDirLoc = glGetUniformLocation( lightingShader.Program, "light.direction" );
+        GLint viewPosLoc  = glGetUniformLocation( lightingShader.Program, "viewPos" );
+        //glUniform3f(lightPosLoc, lightPos.x, lightPos.y, lightPos.z);
+        glUniform3f( lightDirLoc, -0.2f, -1.0f, -0.3f );
+        glUniform3f( viewPosLoc,  camera.GetPosition( ).x, camera.GetPosition( ).y, camera.GetPosition( ).z );
         // Set lights properties
-        glUniform3f( glGetUniformLocation( lightingShader.Program, "light.ambient" ),   0.1f, 0.1f, 0.1f );
-        // We set the diffuse intensity a bit higher; note that the right lighting conditions differ with each lighting method and environment.
-        // Each environment and lighting type requires some tweaking of these variables to get the best out of your environment.
-        glUniform3f( glGetUniformLocation( lightingShader.Program, "light.diffuse" ), 0.8f, 0.8f, 0.8f );
+        glUniform3f( glGetUniformLocation( lightingShader.Program, "light.ambient" ),  0.2f, 0.2f, 0.2f );
+        glUniform3f( glGetUniformLocation( lightingShader.Program, "light.diffuse" ),  0.5f, 0.5f, 0.5f );
         glUniform3f( glGetUniformLocation( lightingShader.Program, "light.specular" ), 1.0f, 1.0f, 1.0f );
-        glUniform1f( glGetUniformLocation( lightingShader.Program, "light.constant" ), 1.0f );
-        glUniform1f( glGetUniformLocation( lightingShader.Program, "light.linear" ), 0.09 );
-        glUniform1f( glGetUniformLocation( lightingShader.Program, "light.quadratic" ), 0.032 );
         // Set material properties
         glUniform1f( glGetUniformLocation( lightingShader.Program, "material.shininess" ), 32.0f );
         
@@ -275,8 +266,8 @@ int main( )
 
         // Get the uniform locations
         GLint modelLoc = glGetUniformLocation( lightingShader.Program, "model" );
-        GLint viewLoc = glGetUniformLocation( lightingShader.Program, "view" );
-        GLint projLoc = glGetUniformLocation( lightingShader.Program, "projection" );
+        GLint viewLoc  = glGetUniformLocation( lightingShader.Program, "view" );
+        GLint projLoc  = glGetUniformLocation( lightingShader.Program, "projection" );
         // Pass the matrices to the shader
         glUniformMatrix4fv( viewLoc, 1, GL_FALSE, glm::value_ptr( view ) );
         glUniformMatrix4fv( projLoc, 1, GL_FALSE, glm::value_ptr( projection ) );
@@ -291,7 +282,7 @@ int main( )
         // Draw 10 containers with the same VAO and VBO information; only their world space coordinates differ
         glm::mat4 model = glm::mat4(1.0f);
         glBindVertexArray( boxVAO );
-        for ( GLuint i = 0; i < 10; i++ )
+        for ( GLuint i = 0; i < 10; i++)
         {
             model = glm::mat4(1.0f);
             model = glm::translate( model, cubePositions[i] );
@@ -308,8 +299,9 @@ int main( )
         lampShader.Use( );
         // Get location objects for the matrices on the lamp shader (these could be different on a different shader)
         modelLoc = glGetUniformLocation( lampShader.Program, "model" );
-        viewLoc = glGetUniformLocation( lampShader.Program, "view" );
-        projLoc = glGetUniformLocation( lampShader.Program, "projection" );
+        viewLoc  = glGetUniformLocation( lampShader.Program, "view" );
+        projLoc  = glGetUniformLocation( lampShader.Program, "projection" );
+        
         // Set matrices
         glUniformMatrix4fv( viewLoc, 1, GL_FALSE, glm::value_ptr( view ) );
         glUniformMatrix4fv( projLoc, 1, GL_FALSE, glm::value_ptr( projection ) );
@@ -321,10 +313,10 @@ int main( )
         glBindVertexArray( lightVAO );
         glDrawArrays( GL_TRIANGLES, 0, 36 );
         glBindVertexArray( 0 );
-        */
+         */
         
         // Swap the screen buffers
-        glfwSwapBuffers(window);
+        glfwSwapBuffers( window );
     }
     
     glDeleteVertexArrays( 1, &boxVAO );
