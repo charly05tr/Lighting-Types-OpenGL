@@ -1,16 +1,4 @@
-﻿  main.cpp
-C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\main.cpp(5,9): warning C4005: 'GLEW_STATIC': macro redefinition
-      C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\main.cpp(5,9):
-      'GLEW_STATIC' previously declared on the command line
-  
-C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\main.cpp(185,30): warning C4244: 'initializing': conversion from 'double' to 'GLfloat', possible loss of data
-C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\main.cpp(309,17): warning C4244: '=': conversion from 'double' to 'GLfloat', possible loss of data
-C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\main.cpp(310,17): warning C4244: '=': conversion from 'double' to 'GLfloat', possible loss of data
-C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\main.cpp(314,21): warning C4244: 'initializing': conversion from 'double' to 'GLfloat', possible loss of data
-C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\main.cpp(315,21): warning C4244: 'initializing': conversion from 'double' to 'GLfloat', possible loss of data
-C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\main.cpp(317,13): warning C4244: '=': conversion from 'double' to 'GLfloat', possible loss of data
-C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\main.cpp(318,13): warning C4244: '=': conversion from 'double' to 'GLfloat', possible loss of data
-glfw3.lib(init.obj) : warning LNK4099: PDB 'glfw.pdb' was not found with 'glfw3.lib(init.obj)' or at 'C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\x64\Debug\glfw.pdb'; linking object as if no debug info
+﻿glfw3.lib(init.obj) : warning LNK4099: PDB 'glfw.pdb' was not found with 'glfw3.lib(init.obj)' or at 'C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\x64\Debug\glfw.pdb'; linking object as if no debug info
 glfw3.lib(window.obj) : warning LNK4099: PDB 'glfw.pdb' was not found with 'glfw3.lib(window.obj)' or at 'C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\x64\Debug\glfw.pdb'; linking object as if no debug info
 glfw3.lib(input.obj) : warning LNK4099: PDB 'glfw.pdb' was not found with 'glfw3.lib(input.obj)' or at 'C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\x64\Debug\glfw.pdb'; linking object as if no debug info
 glfw3.lib(context.obj) : warning LNK4099: PDB 'glfw.pdb' was not found with 'glfw3.lib(context.obj)' or at 'C:\Users\charl\source\repos\tiposIluminacion-CarlosTorres\x64\Debug\glfw.pdb'; linking object as if no debug info
